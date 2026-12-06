@@ -8,13 +8,13 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class AppProperties {
   private String jwtSecret;
   private long jwtHours = 12;
-  private String publicUrl = "http://localhost:5500";
+  private String publicUrl = "https://hustleispractical.com";
   private boolean exposeVerificationLink = true;
   private String companyName = "Hustle Is Practical";
   private String companyCity = "Windhoek";
   private String supportEmail = "info@hustleispractical.com";
   private String notifyEmail = "info@hustleispractical.com";
-  private String mailFrom = "Hustle Is Practical <hello@notifications.wayaspot.com>";
+  private String mailFrom = "Hustle Is Practical <hello@notifications.hustleispractical.com>";
   private String adminEmail = "joel@wayaspot.com";
   private String adminPassword = "Admin@123";
   private String adminName = "Joel";
@@ -54,11 +54,11 @@ public class AppProperties {
   public void setSms(Sms sms) { this.sms = sms; }
 
   public static class Minio {
-    private String endpoint = "http://145.241.187.174:9000";
-    private String publicEndpoint = "http://145.241.187.174:9000";
-    private String accessKey = "admin";
-    private String secretKey = "Kalimbwejoel@01";
-    private String bucket = "wayaspot";
+    private String endpoint = "http://my-first-project-minio-4c653c-179-67-233-188.sslip.io";
+    private String publicEndpoint = "http://my-first-project-minio-4c653c-179-67-233-188.sslip.io";
+    private String accessKey = "ioHFUD5UFjvDah1tkVKL";
+    private String secretKey = "1soiO7ruhNohapByDcD734YgBhkYDBLYavG7EwTD";
+    private String bucket = "hustle";
 
     public String getEndpoint() { return endpoint; }
     public void setEndpoint(String endpoint) { this.endpoint = endpoint; }
