@@ -8,7 +8,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class AppProperties {
   private String jwtSecret;
   private long jwtHours = 12;
-  private String publicUrl = "https://hustleispractical.com";
+  private String publicUrl = "http://179.67.233.188:5500";
   private boolean exposeVerificationLink = true;
   private String companyName = "Hustle Is Practical";
   private String companyCity = "Windhoek";

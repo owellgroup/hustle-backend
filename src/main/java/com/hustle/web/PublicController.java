@@ -79,6 +79,11 @@ public class PublicController {
     }
   }
 
+  @GetMapping("/")
+  public Map<String, String> root() {
+    return Map.of("name", "Hustle Is Practical", "status", "ok");
+  }
+
   @GetMapping("/api/public/health")
   public Map<String, String> health() {
     return Map.of("status", "ok");
