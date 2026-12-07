@@ -7,32 +7,25 @@ services:
       PORT: "8080"
     ports:
       - "8080:8080"
+    expose:
+      - "8080"
     networks:
       - dokploy-network
     restart: unless-stopped
     labels:
       - traefik.enable=true
       - traefik.docker.network=dokploy-network
+      - traefik.http.services.hustle-api.loadbalancer.server.port=8080
+      - traefik.http.routers.hustle-api-web.rule=Host(`api.hustleispractical.com`)
+      - traefik.http.routers.hustle-api-web.entrypoints=web
+      - traefik.http.routers.hustle-api-web.priority=100
+      - traefik.http.routers.hustle-api-web.service=hustle-api
       - traefik.http.routers.hustle-api.rule=Host(`api.hustleispractical.com`)
       - traefik.http.routers.hustle-api.entrypoints=websecure
+      - traefik.http.routers.hustle-api.priority=100
       - traefik.http.routers.hustle-api.tls=true
       - traefik.http.routers.hustle-api.tls.certResolver=letsencrypt
       - traefik.http.routers.hustle-api.service=hustle-api
-      - traefik.http.services.hustle-api.loadbalancer.server.port=8080
-      - traefik.http.middlewares.hustle-api-https.redirectscheme.scheme=https
-      - traefik.http.routers.hustle-api-web.rule=Host(`api.hustleispractical.com`)
-      - traefik.http.routers.hustle-api-web.entrypoints=web
-      - traefik.http.routers.hustle-api-web.middlewares=hustle-api-https
-      - traefik.http.routers.hustle-api-web.service=hustle-api
-      - traefik.http.routers.hustle-api-ip.rule=Host(`179.67.233.188`)
-      - traefik.http.routers.hustle-api-ip.entrypoints=websecure
-      - traefik.http.routers.hustle-api-ip.tls=true
-      - traefik.http.routers.hustle-api-ip.priority=100
-      - traefik.http.routers.hustle-api-ip.service=hustle-api
-      - traefik.http.routers.hustle-api-ip-web.rule=Host(`179.67.233.188`)
-      - traefik.http.routers.hustle-api-ip-web.entrypoints=web
-      - traefik.http.routers.hustle-api-ip-web.priority=100
-      - traefik.http.routers.hustle-api-ip-web.service=hustle-api
     deploy:
       replicas: 1
       restart_policy:
@@ -40,26 +33,17 @@ services:
       labels:
         - traefik.enable=true
         - traefik.swarm.network=dokploy-network
+        - traefik.http.services.hustle-api.loadbalancer.server.port=8080
+        - traefik.http.routers.hustle-api-web.rule=Host(`api.hustleispractical.com`)
+        - traefik.http.routers.hustle-api-web.entrypoints=web
+        - traefik.http.routers.hustle-api-web.priority=100
+        - traefik.http.routers.hustle-api-web.service=hustle-api
         - traefik.http.routers.hustle-api.rule=Host(`api.hustleispractical.com`)
         - traefik.http.routers.hustle-api.entrypoints=websecure
+        - traefik.http.routers.hustle-api.priority=100
         - traefik.http.routers.hustle-api.tls=true
         - traefik.http.routers.hustle-api.tls.certResolver=letsencrypt
         - traefik.http.routers.hustle-api.service=hustle-api
-        - traefik.http.services.hustle-api.loadbalancer.server.port=8080
-        - traefik.http.middlewares.hustle-api-https.redirectscheme.scheme=https
-        - traefik.http.routers.hustle-api-web.rule=Host(`api.hustleispractical.com`)
-        - traefik.http.routers.hustle-api-web.entrypoints=web
-        - traefik.http.routers.hustle-api-web.middlewares=hustle-api-https
-        - traefik.http.routers.hustle-api-web.service=hustle-api
-        - traefik.http.routers.hustle-api-ip.rule=Host(`179.67.233.188`)
-        - traefik.http.routers.hustle-api-ip.entrypoints=websecure
-        - traefik.http.routers.hustle-api-ip.tls=true
-        - traefik.http.routers.hustle-api-ip.priority=100
-        - traefik.http.routers.hustle-api-ip.service=hustle-api
-        - traefik.http.routers.hustle-api-ip-web.rule=Host(`179.67.233.188`)
-        - traefik.http.routers.hustle-api-ip-web.entrypoints=web
-        - traefik.http.routers.hustle-api-ip-web.priority=100
-        - traefik.http.routers.hustle-api-ip-web.service=hustle-api
 
 networks:
   dokploy-network:
