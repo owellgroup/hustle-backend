@@ -7,7 +7,7 @@ services:
       PORT: "8080"
       JWT_SECRET: hustle-dev-only-change-this-secret-key-32b
       JWT_HOURS: "12"
-      PUBLIC_URL: http://179.67.233.188
+      PUBLIC_URL: https://www.hustleispractical.com
       EXPOSE_VERIFICATION_LINK: "false"
       MAIL_PASSWORD: ${MAIL_PASSWORD:-}
     ports:
