@@ -5,6 +5,10 @@ services:
       dockerfile: Dockerfile
     environment:
       PORT: "8080"
+      JWT_SECRET: hustle-dev-only-change-this-secret-key-32b
+      JWT_HOURS: "12"
+      PUBLIC_URL: http://179.67.233.188
+      EXPOSE_VERIFICATION_LINK: "false"
     ports:
       - "8080:8080"
     expose:
