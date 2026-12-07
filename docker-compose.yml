@@ -3,15 +3,17 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    environment:
+      PORT: "8080"
+    ports:
+      - "8080:8080"
     networks:
       - dokploy-network
-    ports:
-      - target: 8080
-        published: 8080
-        protocol: tcp
-        mode: host
+    restart: unless-stopped
     deploy:
       replicas: 1
+      restart_policy:
+        condition: on-failure
       labels:
         - traefik.enable=true
         - traefik.swarm.network=dokploy-network
@@ -20,15 +22,6 @@ services:
         - traefik.http.routers.hustle-api.priority=100
         - traefik.http.routers.hustle-api.service=hustle-api
         - traefik.http.services.hustle-api.loadbalancer.server.port=8080
-        - traefik.http.routers.hustle-api-domain.rule=(Host(`hustleispractical.com`) || Host(`www.hustleispractical.com`) || Host(`api.hustleispractical.com`)) && PathPrefix(`/api`)
-        - traefik.http.routers.hustle-api-domain.entrypoints=web
-        - traefik.http.routers.hustle-api-domain.priority=100
-        - traefik.http.routers.hustle-api-domain.service=hustle-api
-        - traefik.http.routers.hustle-api-secure.rule=(Host(`hustleispractical.com`) || Host(`www.hustleispractical.com`) || Host(`api.hustleispractical.com`)) && PathPrefix(`/api`)
-        - traefik.http.routers.hustle-api-secure.entrypoints=websecure
-        - traefik.http.routers.hustle-api-secure.tls.certResolver=letsencrypt
-        - traefik.http.routers.hustle-api-secure.priority=100
-        - traefik.http.routers.hustle-api-secure.service=hustle-api
 
 networks:
   dokploy-network:
