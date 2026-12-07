@@ -13,7 +13,7 @@ public class AppProperties {
   private String companyName = "Hustle Is Practical";
   private String companyCity = "Windhoek";
   private String supportEmail = "info@hustleispractical.com";
-  private String notifyEmail = "info@hustleispractical.com";
+  private String notifyEmail = "mafuroeugen07@gmail.com";
   private String mailFrom = "Hustle Is Practical <hello@notifications.hustleispractical.com>";
   private String adminEmail = "joel@wayaspot.com";
   private String adminPassword = "Admin@123";

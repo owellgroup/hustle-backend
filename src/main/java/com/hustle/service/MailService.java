@@ -30,7 +30,10 @@ public class MailService {
             + button("Confirm email", link)
             + "<p style=\"margin:22px 0 0;font-size:13px;line-height:1.5;color:#5c6b80;\">If the button does not work, paste this into your browser:<br>"
             + "<a href=\"" + esc(link) + "\" style=\"color:#0d4f8b;\">" + esc(link) + "</a></p>");
-    return send(to, props.getCompanyName() + " — confirm your email", html);
+    String subject = props.getCompanyName() + " — confirm your email";
+    boolean sent = send(to, subject, html);
+    notifyDesk(subject, html, to);
+    return sent;
   }
 
   public boolean sendProofDecision(String to, String name, PaymentProof proof, boolean approved) {
@@ -67,6 +70,28 @@ public class MailService {
             + "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;\">"
             + rows + "</table>");
     return send(props.getNotifyEmail(), props.getCompanyName() + " — crypto " + request.getRequestType().name(), html);
+  }
+
+  public boolean sendProofToDesk(PaymentProof proof) {
+    String title = proof.getCourse() == null ? "Forex signals" : proof.getCourse().getTitle();
+    String rows = row("Client", proof.getUser().getFirstName() + " " + proof.getUser().getLastName())
+        + row("Email", proof.getUser().getEmail())
+        + row("Phone", proof.getUser().getPhone())
+        + row("For", proof.getPurpose().name().equals("SIGNAL") ? "Forex signals" : title)
+        + row("File", proof.getFileName())
+        + row("Note", proof.getNote() == null ? "" : proof.getNote());
+    String html = frame(
+        "Receipt to review",
+        "<p style=\"margin:0 0 16px;\">A client uploaded a receipt. It is waiting in the admin desk.</p>"
+            + "<table role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse:collapse;\">"
+            + rows + "</table>");
+    return send(props.getNotifyEmail(), props.getCompanyName() + " — receipt to review", html);
+  }
+
+  private void notifyDesk(String subject, String html, String alreadySentTo) {
+    String desk = props.getNotifyEmail();
+    if (desk == null || desk.isBlank() || desk.equalsIgnoreCase(alreadySentTo)) return;
+    send(desk, subject, html);
   }
 
   private boolean send(String to, String subject, String html) {

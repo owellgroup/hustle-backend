@@ -65,6 +65,7 @@ public class ProofService {
     String key = "proofs/" + user.getId() + "/" + proof.getId();
     storage.put(key, file, type);
     proof.setObjectKey(key);
+    mail.sendProofToDesk(proof);
     return toView(proof);
   }
 
