@@ -24,6 +24,15 @@ services:
       - traefik.http.routers.hustle-api-web.entrypoints=web
       - traefik.http.routers.hustle-api-web.middlewares=hustle-api-https
       - traefik.http.routers.hustle-api-web.service=hustle-api
+      - traefik.http.routers.hustle-api-ip.rule=Host(`179.67.233.188`)
+      - traefik.http.routers.hustle-api-ip.entrypoints=websecure
+      - traefik.http.routers.hustle-api-ip.tls=true
+      - traefik.http.routers.hustle-api-ip.priority=100
+      - traefik.http.routers.hustle-api-ip.service=hustle-api
+      - traefik.http.routers.hustle-api-ip-web.rule=Host(`179.67.233.188`)
+      - traefik.http.routers.hustle-api-ip-web.entrypoints=web
+      - traefik.http.routers.hustle-api-ip-web.priority=100
+      - traefik.http.routers.hustle-api-ip-web.service=hustle-api
     deploy:
       replicas: 1
       restart_policy:
@@ -42,6 +51,15 @@ services:
         - traefik.http.routers.hustle-api-web.entrypoints=web
         - traefik.http.routers.hustle-api-web.middlewares=hustle-api-https
         - traefik.http.routers.hustle-api-web.service=hustle-api
+        - traefik.http.routers.hustle-api-ip.rule=Host(`179.67.233.188`)
+        - traefik.http.routers.hustle-api-ip.entrypoints=websecure
+        - traefik.http.routers.hustle-api-ip.tls=true
+        - traefik.http.routers.hustle-api-ip.priority=100
+        - traefik.http.routers.hustle-api-ip.service=hustle-api
+        - traefik.http.routers.hustle-api-ip-web.rule=Host(`179.67.233.188`)
+        - traefik.http.routers.hustle-api-ip-web.entrypoints=web
+        - traefik.http.routers.hustle-api-ip-web.priority=100
+        - traefik.http.routers.hustle-api-ip-web.service=hustle-api
 
 networks:
   dokploy-network:
