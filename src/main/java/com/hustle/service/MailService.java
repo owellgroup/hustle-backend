@@ -3,6 +3,7 @@ package com.hustle.service;
 import com.hustle.config.AppProperties;
 import com.hustle.model.CryptoRequest;
 import com.hustle.model.PaymentProof;
+import org.springframework.beans.factory.annotation.Value;
 import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
@@ -16,10 +17,12 @@ public class MailService {
   private static final Logger log = LoggerFactory.getLogger(MailService.class);
   private final JavaMailSender mailSender;
   private final AppProperties props;
+  private final String mailPassword;
 
-  public MailService(JavaMailSender mailSender, AppProperties props) {
+  public MailService(JavaMailSender mailSender, AppProperties props, @Value("${MAIL_PASSWORD:}") String mailPassword) {
     this.mailSender = mailSender;
     this.props = props;
+    this.mailPassword = mailPassword == null ? "" : mailPassword.trim();
   }
 
   public boolean sendVerification(String to, String name, String link) {
@@ -105,7 +108,11 @@ public class MailService {
       mailSender.send(message);
       return true;
     } catch (Exception ex) {
-      log.warn("Email to {} was not sent from {}: {}", to, props.getMailFrom(), ex.toString());
+      if (mailPassword.isBlank()) {
+        log.warn("Email to {} was not sent. MAIL_PASSWORD is empty in the env file.", to);
+      } else {
+        log.warn("Email to {} was not sent. Resend rejected the SMTP login for username resend.", to);
+      }
       return false;
     }
   }

@@ -9,6 +9,7 @@ services:
       JWT_HOURS: "12"
       PUBLIC_URL: http://179.67.233.188
       EXPOSE_VERIFICATION_LINK: "false"
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
     ports:
       - "8080:8080"
     expose:
